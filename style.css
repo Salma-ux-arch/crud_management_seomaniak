@@ -1,0 +1,230 @@
+/* Custom variables for luxury palette */
+:root {
+    --bg-gradient-start: #0a1128;
+    --bg-gradient-end: #101f42;
+    --gold-primary: #dfba6b;
+    --gold-secondary: #c29b47;
+    --gold-dark: #8c6a23;
+    --card-bg: rgba(14, 25, 53, 0.65);
+    --border-color: rgba(223, 186, 107, 0.2);
+    --text-muted: #7d8da7;
+}
+
+/* Background grid & smooth gradient */
+body {
+    background-color: var(--bg-gradient-start);
+    background: url('image/pexels-mahmoudramadan-28795083.jpg') center/cover no-repeat;
+    color: #151414;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Typography styles */
+.header-title h1 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(223, 186, 107, 0.2);
+}
+
+.subtitle-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    margin-left: 28px;
+}
+
+.luxury-star {
+    color: var(--gold-primary);
+    text-shadow: 0 0 8px var(--gold-primary);
+    animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Luxury Premium Button Style */
+.btn-luxury {
+    background: linear-gradient(135deg, #f3d489 0%, var(--gold-primary) 50%, var(--gold-secondary) 100%);
+    border: none;
+    color: #0b1226 !important;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(223, 186, 107, 0.3);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: all 0.6s ease;
+}
+
+.btn-luxury:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(223, 186, 107, 0.5);
+}
+
+.btn-luxury:hover::before {
+    left: 100%;
+}
+
+/* Stats Row and Cards */
+.stats-row {
+    
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    margin: 0 !important;
+    backdrop-filter: blur(10px);
+}
+
+.stat-card {
+    position: relative;
+}
+
+/* Elegant Dividers inside cards row */
+.col-15:not(:last-child) .stat-card::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border-color), transparent);
+}
+
+.stat-number {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #ffffff;
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.active-base .stat-label {
+    color: var(--gold-primary);
+}
+.modal-content{
+  background-color: #8c6a23;
+}
+
+/* Registry Section & Table */
+.registry-container {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.registry-header {
+    border-bottom: 1px solid var(--border-color);
+    background: black; 
+}
+
+.registry-header h2 {
+    font-size: 0.85rem;
+    color: var(--gold-primary);
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.luxury-table thead {
+    background-color: #ffffff;
+}
+
+
+.luxury-table th {
+    font-size: 0.75rem;
+    color: #55637d !important;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    padding: 15px 24px !important;
+    border: none !important;
+}
+
+.luxury-table td {
+    padding: 16px 24px !important;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+
+.lead-id {
+    color: var(--gold-primary) !important;
+    font-weight: 500;
+}
+
+/* Premium Form Modal */
+.luxury-modal {
+    background: radial-gradient(circle at top, #14244d 0%, #0a1128 100%);
+    border: 1px solid var(--gold-primary);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.luxury-modal .modal-title {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-primary);
+    font-size: 1.2rem;
+}
+
+.luxury-input {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(223, 186, 107, 0.2);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.luxury-input:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 10px rgba(223, 186, 107, 0.15);
+    color: #ffffff;
+}
+
+.fs-7 { font-size: 0.75rem; letter-spacing: 1px; color: var(--text-muted); }
+
+/* Keyframe Animations */
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.7; transform: scale(1); filter: drop-shadow(0 0 2px var(--gold-primary)); }
+    50% { opacity: 1; transform: scale(1.1); filter: drop-shadow(0 0 8px var(--gold-primary)); }
+}
+
+/* Media Queries for full responsiveness */
+@media (max-width: 768px) {
+    .col-15:not(:last-child) .stat-card::after {
+        display: none;
+    }
+    .stat-card {
+        border-bottom: 1px solid rgba(223, 186, 107, 0.1);
+        padding-bottom: 20px;
+    }
+    .col-15:last-child .stat-card {
+        border-bottom: none;
+    }
+    .subtitle-text {
+        margin-left: 0;
+    }
+   
+}
+
+.bd{
+    color: #e2e8f0;
+    margin: 50px 100px;
+    font-weight: 600;
+}
